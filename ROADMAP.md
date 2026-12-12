@@ -5,11 +5,11 @@ I work solo on several projects. I choose what to build, approve the plan and de
 I am on Claude Pro, so token use matters.
 
 ## Decisions so far
-- Several small skills, not one large one; for now only ship-feature, run only when typed. Shared things live here; project facts and checks stay in the project.
+- Several small skills, not one large one; `ship-feature`, `browser-check` and `init-project`, run only when typed. Shared things live here; project facts and checks stay in the project.
 - Keep OpenSpec and use it only for large tasks. No custom CLI.
 - Short always-loaded files; other docs are read only when needed.
 - No plugin yet. In the cloud, attach this repo next to the project repos.
-- Browser testing: rerun saved scripts; explore new flows with element lists (playwright-cli, not installed yet); screenshots for UI.
+- Browser testing: rerun saved scripts; explore new flows with element lists (playwright-cli); screenshots for UI.
 - Improve the kit from real tasks. Do not build ahead of need.
 
 ## Stages
@@ -21,6 +21,6 @@ I am on Claude Pro, so token use matters.
 6. A ranked backlog per project
 7. Cloud sessions and test setup script
 8. Scheduled status runs and auto-merge for low-risk changes
-9. Second project, then /init-project
+9. Second project, set up with /init-project
 
 Next: run one real task from the first project through ship-feature.

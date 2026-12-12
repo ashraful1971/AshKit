@@ -4,6 +4,8 @@ My shared conventions and skills for building software with Claude Code.
 
 - `conventions.md`: rules for every project, always loaded locally, so keep it short
 - `skills/ship-feature/`: one task from request to a tested change waiting for my review; runs only when I type it
+- `skills/browser-check/`: check a flow or UI in a browser cheaply; `ship-feature` follows it too
+- `skills/init-project/`: set up a project (`CLAUDE.md`, backlog, OpenSpec)
 - `ROADMAP.md`: goals and decisions; never loaded automatically
 
 Rule: if every project can use it, it goes here. Anything that describes or checks one project
@@ -11,10 +13,11 @@ Rule: if every project can use it, it goes here. Anything that describes or chec
 
 ## Use it
 
-**Local:** link the skill and import the conventions.
+**Local:** link the skills and import the conventions.
 
     mkdir -p ~/.claude/skills
-    ln -s ~/AshKit/skills/ship-feature ~/.claude/skills/ship-feature
+    ln -s ~/AshKit/skills/* ~/.claude/skills/
+    npm install -g @playwright/cli   # for browser-check
     # line to add to ~/.claude/CLAUDE.md (remove any rule there that contradicts conventions.md):
     @~/AshKit/conventions.md
 

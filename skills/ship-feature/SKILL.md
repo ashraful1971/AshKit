@@ -10,7 +10,7 @@ disable-model-invocation: true
 Task: $ARGUMENTS (in a cloud session, the task is in my message)
 
 ## 0. Start
-- Follow AshKit's `conventions.md`. If it is not already in your context, read it from the AshKit repo.
+- Follow AshKit's `conventions.md`. If it is not already in your context, read it from AshKit (`~/AshKit`, or the attached repo).
 - Read the project's `CLAUDE.md` if it is not already loaded. If there is none, find the test and
   lint commands in CI config and package manifests, and list them in your report as a suggested CLAUDE.md.
 - Run `git status`. Uncommitted work is a change still waiting for me (you never commit): stop and say
@@ -48,7 +48,8 @@ At most 15 lines, so I can approve it in two minutes:
    project's browser tests. If the project has none, ask before adding a setup.
 3. On failure: read the error first, then one element or screenshot if still needed.
 4. UI change: one screenshot per changed screen, saved outside the repo; give the paths.
-5. No browser tooling available: say so and give me the steps to check it by hand.
+5. For 2 to 4, follow AshKit's `skills/browser-check/SKILL.md`.
+6. No browser tooling available: say so and give me the steps to check it by hand.
 
 ## 5. Review
 Read the whole diff against the plan. Remove debug code and anything not needed.
