@@ -1,50 +1,69 @@
 ---
 name: ship-feature
-description: Take one task from request to tested, reviewable change
-argument-hint: <what to build or fix>
+description: Take one task from request to a tested change waiting for my review
+argument-hint: <what to build or fix, or "resume">
 disable-model-invocation: true
 ---
 
 # Ship a feature
 
-Status: draft, not yet used on a real task.
+Task: $ARGUMENTS (in a cloud session, the task is in my message)
 
-Task: $ARGUMENTS
-
-First read `conventions.md` at the root of AshKit (two folders above this file) and the project's `CLAUDE.md`.
-
-Work yourself. Use subagents only if I ask.
+## 0. Start
+- Follow AshKit's `conventions.md`. If it is not already in your context, read it from the AshKit repo.
+- Read the project's `CLAUDE.md` if it is not already loaded. If there is none, find the test and
+  lint commands in CI config and package manifests, and list them in your report as a suggested CLAUDE.md.
+- Run `git status`. Uncommitted work is a change still waiting for me (you never commit): stop and say
+  so, unless the task is "resume" or continues that same change.
+- Resume: rebuild state from `git status`, the diff and the OpenSpec change if there is one. If the
+  approved plan isn't in this session or in OpenSpec, summarise what the diff does and ask before going on.
 
 ## 1. Size it
 | Size | Examples | Process |
 |---|---|---|
-| Small | typo, style, small fix | Do it and test |
-| Medium | contained feature or bug | Short plan in chat |
-| Large | new feature, stored data, public API or hooks | OpenSpec, if the project has it |
+| Small | typo, style, one-file fix | Build and test, no plan stop |
+| Medium | contained feature or bug | Plan in chat, stop |
+| Large | new feature, new stored data, public API or hooks | OpenSpec if the project has it, else plan in chat; stop |
 
-High risk, whatever the size: stored data or migrations, uninstall or deletion, security, payments, public API, releases.
+High risk, whatever the size: stored data or migrations, uninstall or deletion, security, payments,
+public API, releases. High risk is always planned and stopped on. Unsure of the size: go one size up.
 
-## 2. Plan (medium and large)
-Give me one page: the approach, one alternative, what could break, which files change.
-Stop and wait for my approval.
+## 2. Plan (medium, large, high risk)
+At most 15 lines, so I can approve it in two minutes:
+- Questions for me, if any (first)
+- Approach, and one alternative with why not
+- What could break
+- Files that change
+- How you will prove it: tests to add, commands to run, flows to check
+
+**Stop. Wait for my approval.** For OpenSpec, propose the change and stop the same way.
 
 ## 3. Build
-Work on a branch. Stay inside the approved plan; ask if it has to change.
+- Create a branch from the current one. Don't archive an OpenSpec change unless I ask.
+- Stay inside the approved plan. If it has to change, stop and ask.
 
 ## 4. Test
-1. Run the project's tests.
-2. New user flow: explore it once, then save it as a browser test.
-3. On failure: read the error first, then one screenshot or element if needed.
-4. UI change: screenshot each changed screen.
+1. Run the tests for the code you touched, then the project's full gates once at the end.
+2. Changed user flow: rerun its saved browser script. New flow: explore it once and save it in the
+   project's browser tests. If the project has none, ask before adding a setup.
+3. On failure: read the error first, then one element or screenshot if still needed.
+4. UI change: one screenshot per changed screen, saved outside the repo; give the paths.
+5. No browser tooling available: say so and give me the steps to check it by hand.
 
 ## 5. Review
-Read the whole diff for bugs and unneeded code. For high risk, suggest an independent review.
+Read the whole diff against the plan. Remove debug code and anything not needed.
+List every deviation from the plan. For high risk, suggest an independent review.
 
 ## 6. Report, then stop
-- What changed
-- What was tested, with results
-- What was not tested
-- The riskiest part for me to read
+- Result in one line: done, or what blocks it
+- Branch and its base; what changed, by file
+- Proof: each command with its counts; tests that failed before the fix
+- Not tested or not verified
+- Where to look: the riskiest part, as file:line
+- Decisions I need to make
+
+**Stop.** Don't start another task; this change now waits for my review.
 
 ## 7. Improve the kit
-If I corrected you during this task, propose the change to AshKit that would prevent it next time.
+If I corrected you during this task, propose (don't apply) the one-line fix: in AshKit if every
+project would need it, otherwise in the project's CLAUDE.md.
