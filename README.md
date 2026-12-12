@@ -3,9 +3,9 @@
 My shared conventions and skills for building software with Claude Code.
 
 - `conventions.md`: rules for every project, always loaded locally, so keep it short
-- `skills/ship-feature/`: one task from request to a tested change waiting for my review; runs only when I type it
-- `skills/browser-check/`: check a flow or UI in a browser cheaply; `ship-feature` follows it too
-- `skills/init-project/`: set up a project (`CLAUDE.md`, backlog, OpenSpec)
+- `skills/ak-ship-feature/`: one task from request to a tested change waiting for my review; runs only when I type it
+- `skills/ak-browser-check/`: check a flow or UI in a browser cheaply; `ak-ship-feature` follows it too
+- `skills/ak-init-project/`: set up a project (`CLAUDE.md`, backlog, OpenSpec)
 - `ROADMAP.md`: goals and decisions; never loaded automatically
 
 Rule: if every project can use it, it goes here. Anything that describes or checks one project
@@ -17,16 +17,16 @@ Rule: if every project can use it, it goes here. Anything that describes or chec
 
     mkdir -p ~/.claude/skills
     ln -s ~/AshKit/skills/* ~/.claude/skills/
-    npm install -g @playwright/cli   # for browser-check
+    npm install -g @playwright/cli   # for ak-browser-check
     # line to add to ~/.claude/CLAUDE.md (remove any rule there that contradicts conventions.md):
     @~/AshKit/conventions.md
 
-Then, in a project: `/ship-feature <task>`, or `/ship-feature resume` in a new session.
+Then, in a project: `/ak-ship-feature <task>`, or `/ak-ship-feature resume` in a new session.
 To continue the same session instead, `claude --continue` keeps the approved plan.
 
 **Cloud:** nothing loads by itself there. Attach this repo next to the project repos and start with:
 
-    Read AshKit/conventions.md and follow AshKit/skills/ship-feature/SKILL.md for this task: ...
+    Read AshKit/conventions.md and follow AshKit/skills/ak-ship-feature/SKILL.md for this task: ...
 
 Assume uncommitted work is lost when a cloud session ends. If you want it kept, add "When I approve the
 report, commit and push the branch." And a new cloud session cannot see changes still waiting

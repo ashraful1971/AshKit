@@ -1,5 +1,5 @@
 ---
-name: ship-feature
+name: ak-ship-feature
 description: Take one task from request to a tested change waiting for my review
 argument-hint: <what to build or fix, or "resume">
 disable-model-invocation: true
@@ -48,7 +48,7 @@ At most 15 lines, so I can approve it in two minutes:
    project's browser tests. If the project has none, ask before adding a setup.
 3. On failure: read the error first, then one element or screenshot if still needed.
 4. UI change: one screenshot per changed screen, saved outside the repo; give the paths.
-5. For 2 to 4, follow AshKit's `skills/browser-check/SKILL.md`.
+5. For 2 to 4, follow AshKit's `skills/ak-browser-check/SKILL.md`.
 6. No browser tooling available: say so and give me the steps to check it by hand.
 
 ## 5. Review

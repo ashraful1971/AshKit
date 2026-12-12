@@ -1,5 +1,5 @@
 ---
-name: init-project
+name: ak-init-project
 description: Set up a project to be worked on with AshKit
 argument-hint: <path, or leave empty for the current project>
 disable-model-invocation: true
@@ -47,4 +47,4 @@ fails or wasn't run.
 
 ## 5. Report, then stop
 Files created, commands verified, what's missing (tests, CI, browser tests), and one suggested
-first task for `/ship-feature`.
+first task for `/ak-ship-feature`.

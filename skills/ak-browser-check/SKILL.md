@@ -1,5 +1,5 @@
 ---
-name: browser-check
+name: ak-browser-check
 description: Check a flow or a UI in a real browser at low token cost
 argument-hint: <flow to check, and the URL>
 disable-model-invocation: true
