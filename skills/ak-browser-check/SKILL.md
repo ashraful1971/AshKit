@@ -10,7 +10,8 @@ disable-model-invocation: true
 Target: $ARGUMENTS
 
 ## Pick the cheapest level
-1. A saved browser test covers the flow: run it and read pass/fail. Stop there.
+1. A saved browser test covers the flow (the project's CLAUDE.md says how to run them): run it
+   and read pass/fail. Stop there.
 2. No test, or it fails for a reason the error doesn't explain: explore with `playwright-cli`.
 3. The question is how it looks: screenshot.
 
@@ -23,16 +24,26 @@ Target: $ARGUMENTS
 Run from a temporary directory: the tool writes `.playwright-cli/` where it runs.
 Use a named session: `-s=<name>` on every command.
 
-- `open <url>`: the reply links a snapshot file. Don't read the whole file.
-- `find "<text>"` or `snapshot <ref> --depth=4` to get element refs.
+- `open --browser=chromium <url>` (the default wants Google Chrome). The reply links a snapshot
+  file. Don't read the whole file.
+- `find "<text>"` or `snapshot <ref> --depth=4` to get element refs. `find` takes plain text in
+  any case; `/text/i` silently matches nothing.
 - `click <ref>`, `fill <ref> <text>`: read the "changes" section of the reply, not a new snapshot.
 - On failure only: `console error`, `requests`.
 - `--help <command>` for anything else.
 
 ## Save it
-1. `recording-start`, repeat the flow, `recording-stop` prints Playwright code.
-2. Put it in the project's browser tests and add assertions for the expected result.
-3. Run it and see it pass. If the project has no browser tests, ask before adding a setup.
+1. Build the test from the Playwright code printed after each action while exploring. Don't use
+   `recording-stop`: it has turned a button click into `page.locator('html').click()`.
+2. Put it in the project's browser tests, named after the flow, using their login and fixtures.
+   If the project has no browser tests, ask before adding a setup (suggest `@playwright/test`).
+   With no login fixture, read a test account from environment variables, never from the file.
+3. Add what the printed code lacks: assertions (reload first when checking that something was
+   saved), a unique name for anything created, repeated buttons scoped to their own item, and
+   cleanup.
+4. Run it and see it pass. Break one assertion, see it fail, then restore it.
+5. If the project's CLAUDE.md doesn't say how to run its browser tests (setup, server, command),
+   add it there in a few lines.
 
 ## UI/UX
 One `screenshot --filename=<temp path>` per changed screen. Check a narrow screen too
