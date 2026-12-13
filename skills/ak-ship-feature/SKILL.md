@@ -34,7 +34,8 @@ At most 15 lines, so I can approve it in two minutes:
 - Approach, and one alternative with why not
 - What could break
 - Files that change
-- How you will prove it: tests to add, commands to run, flows to check
+- How you will prove it: tests to add, commands to run, flows to check (each with its steps and
+  expected result, which become the browser test brief)
 
 **Stop. Wait for my approval.** For OpenSpec, propose the change and stop the same way.
 
