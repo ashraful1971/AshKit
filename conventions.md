@@ -3,7 +3,7 @@
 Apply to every project. A project's own CLAUDE.md wins over these.
 
 ## Working with me
-- Keep answers short and plain. Results first; questions for me in one list.
+- Keep answers short, plain and easy to understand. Results first; questions for me in one list.
 - I choose what to build and approve the approach. Ask only when the answer would change the approach.
 - Use subagents only when I ask. For high-risk work you may suggest an independent review.
 - One change waits for my review at a time. Uncommitted work in a repo is that change: don't start
@@ -21,6 +21,7 @@ Apply to every project. A project's own CLAUDE.md wins over these.
 - For a bug, find the cause first. Write the test first and see it fail, then fix and see it pass.
 - No test for it? Prove it another way (script, request, CLI run) and say no automated test covers it.
 - Verify browser-facing changes in a real running environment, not only in unit tests.
+- Automated tests first; manual checks only as a last resort.
 - Report exact commands and counts. Say plainly what was not tested or could not be verified.
 
 ## Design
@@ -35,4 +36,12 @@ Apply to every project. A project's own CLAUDE.md wins over these.
 - Once a flow has been explored, save it as a script so it can be rerun.
 
 ## Coding style
-Filled in from real corrections only. Prefer a linter rule over a line here.
+- Code any person can easily read, maintain and scale, that performs well. Follow best engineering
+  practice for the language and project.
+- SOLID, DRY and KISS in balance, sized to the project; none of them overdone.
+- Loose coupling where it helps.
+- Clean architecture: related logic in one place, things easy to find.
+- Meaningful, consistent names. Names and small methods explain the code, not inline comments.
+- In conditions, variable first and literal last: `status === 'draft'`.
+
+Prefer a linter rule over a new line here.
