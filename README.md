@@ -13,20 +13,21 @@ Rule: if every project can use it, it goes here. Anything that describes or chec
 
 ## Use it
 
-**Local:** link the skills and import the conventions.
+**Local:** run this once, then remove any rule in `~/.claude/CLAUDE.md` that contradicts
+`conventions.md`. It links the skills, imports the conventions and installs `playwright-cli`.
 
-    mkdir -p ~/.claude/skills
-    ln -s ~/AshKit/skills/* ~/.claude/skills/
-    npm install -g @playwright/cli   # for ak-browser-check
-    # line to add to ~/.claude/CLAUDE.md (remove any rule there that contradicts conventions.md):
-    @~/AshKit/conventions.md
+    ~/AshKit/install.sh
 
 Then, in a project: `/ak-ship-feature <task>`, or `/ak-ship-feature resume` in a new session.
 To continue the same session instead, `claude --continue` keeps the approved plan.
 
-**Cloud:** nothing loads by itself there. Attach this repo next to the project repos and start with:
+**Cloud:** nothing from your computer carries over. Attach this repo next to the project repos and
+start with:
 
-    Read AshKit/conventions.md and follow AshKit/skills/ak-ship-feature/SKILL.md for this task: ...
+    Run AshKit/install.sh, read AshKit/conventions.md and follow AshKit/skills/ak-ship-feature/SKILL.md for this task: ...
+
+The project needs its own `CLAUDE.md` (saved memory stays on your computer) and, for tests that
+need services or downloads, a setup script and allowed domains in the cloud environment.
 
 Assume uncommitted work is lost when a cloud session ends. If you want it kept, add "When I approve the
 report, commit and push the branch." And a new cloud session cannot see changes still waiting

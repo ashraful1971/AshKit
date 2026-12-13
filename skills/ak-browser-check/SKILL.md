@@ -34,6 +34,8 @@ Do it here instead if this session already runs Haiku, or the flow is only a few
 ## Before starting
 - Check the machine's resource rule, and that the app is running.
 - Missing tool: `npm install -g @playwright/cli`, then `playwright-cli install-browser` if no browser is found.
+  Download blocked but Chrome is installed (cloud): set `PLAYWRIGHT_MCP_EXECUTABLE_PATH=$CHROME_PATH`
+  and drop `--browser`.
 - Only local or test sites unless I say otherwise. No real mail, payments or deletion on live data.
 
 ## Explore
